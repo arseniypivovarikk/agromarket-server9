@@ -1,0 +1,24 @@
+# Blueprint starter for Render. Update service name and env values in dashboard.
+services:
+  - type: web
+    name: agromarket-api-your-github-login
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      - key: CORS_ORIGIN
+        value: https://YOUR-VERCEL-APP.vercel.app,http://localhost:5173
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
